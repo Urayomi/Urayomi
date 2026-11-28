@@ -7,6 +7,8 @@
 
 	import { init_rpc, set_rpc } from "$lib/constants/util";
 
+	document.addEventListener("contextmenu", (event) => event.preventDefault());
+
 	await init_rpc();
 	set_rpc("Reading Manga...", "Home page");
 </script>

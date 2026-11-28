@@ -1,5 +1,8 @@
 import { mangaStates } from "$lib/components/states/manga_list.svelte";
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
+import { getCurrentWebview } from "@tauri-apps/api/webview";
+import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { open } from "@tauri-apps/plugin-dialog";
 import { setActivity, start } from "tauri-plugin-drpc";
 import { Activity, Assets, Timestamps } from "tauri-plugin-drpc/activity";
@@ -9,7 +12,7 @@ export const NAME_MATCH = new RegExp(
 	"[^/\\\\]+?(?=\\.[^.]+$|\\(|\\[|\\s-\\s|$)",
 );
 
-export async function selectFile() {
+export async function selectFile(novel = false, onStart?: () => void) {
 	const paths: string[] | null = await open({
 		multiple: true,
 		directory: false,
@@ -24,22 +27,24 @@ export async function selectFile() {
 
 	if (!paths?.length) return;
 
+	onStart?.();
+
 	for (let path of paths) {
 		// goes through each selection so uploading is easier.
 		// console.log(path);
 		let parsed = path?.match(MATCH)?.[0] || "unknown";
 		let manga_name = path?.match(NAME_MATCH)?.[0] || "unknown";
 		// console.log(cleaned_path);
-		let EXPERIMENTAL_IMPORT_AS_NOVEL = false;
-		// prompt("import as novel? Y/n", "y")?.toLowerCase() == "y";
 		console.log(`manga name is ${manga_name}`);
 		await invoke("process_manga", {
 			path,
 			name: parsed,
 			mangaName: manga_name,
-			novel: EXPERIMENTAL_IMPORT_AS_NOVEL,
+			novel,
 		});
 	}
+	// placeholder for something
+	window.location.reload();
 }
 let rpc_ready: Promise<boolean> | null = null;
 
