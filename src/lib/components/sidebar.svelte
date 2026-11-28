@@ -5,6 +5,7 @@
 		Clock,
 		EyeOff,
 		Library,
+		Plus,
 		Search,
 		Settings,
 	} from "@lucide/svelte";
@@ -15,6 +16,10 @@
 	import CenterHorizontal from "./common/center_horizontal.svelte";
 	import { sidebarState } from "./states/sidebar.svelte";
 	import Button from "./common/button.svelte";
+	import Popup from "./common/popup.svelte";
+	import { selectFile } from "$lib/constants/util";
+
+	let uploadOpen = $state(false);
 
 	const isActive = (path: string) =>
 		page.url.pathname === path ? "bg-primary-text/10" : "";
@@ -86,12 +91,43 @@
 
 	<CenterHorizontal><Seperator /></CenterHorizontal>
 
-	<div class="flex flex-col gap-5 mb-2 pl-2">
-		<Button
-			Text={Settings}
-			label="settings"
-			onclick={() => goto("/settings")}
-			class="p-1 {isActive('settings')}"
-		/>
+	<div class="flex gap-2 flex-col">
+		<div class="flex flex-col pl-2">
+			<Button
+				Text={Plus}
+				label="upload"
+				onclick={() => (uploadOpen = true)}
+				class="p-1 {isActive('settings')}"
+			/>
+		</div>
+
+		<div class="flex flex-col gap-5 mb-2 pl-2">
+			<Button
+				Text={Settings}
+				label="settings"
+				onclick={() => goto("/settings")}
+				class="p-1 {isActive('settings')}"
+			/>
+		</div>
 	</div>
+
+	<Popup
+		bind:open={uploadOpen}
+		header="Upload manga"
+		description="Select one or more archives to add to your library."
+		options={[
+			{
+				label: "This is a novel",
+				value: "novel",
+				description: "Import the archive as text instead of images.",
+			},
+		]}
+		buttons={[
+			{ label: "Cancel" },
+			{ label: "Select files", variant: "primary" },
+		]}
+		onResult={(result) => {
+			if (result.action === "Select files") selectFile(result.checked.novel);
+		}}
+	/>
 </div>

@@ -21,7 +21,6 @@
 	$effect(() => {
 		if (!active_key) return;
 
-		// highlight the active tab and scroll it into view
 		strip
 			?.querySelector('[data-active="true"]')
 			?.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -106,11 +105,9 @@
 					href={`/read?book=${encodeURIComponent(tab.key)}`}
 					title={tab.title}
 					class="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-t-md pl-2 pr-7 text-xs transition-colors
-						{
-							active_key === tab.key
-								? 'bg-background text-primary-text'
-								: 'bg-primary-text/5 text-primary-text/70 hover:bg-primary-text/10 hover:text-primary-text'
-						}"
+						{active_key === tab.key
+						? 'bg-background text-primary-text'
+						: 'bg-primary-text/5 text-primary-text/70 hover:bg-primary-text/10 hover:text-primary-text'}"
 				>
 					{#if tab.cover}
 						<img
@@ -128,22 +125,13 @@
 					onclick={() => on_close(tab.key)}
 					class="absolute right-1 top-1.5 flex size-5 items-center justify-center rounded text-primary-text/50 transition
 						hover:bg-primary-text/10 hover:text-primary-text
-						{active_key === tab.key
-						? 'opacity-100'
-						: 'opacity-0 group-hover:opacity-100'}"
+						{active_key === tab.key ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}"
 				>
 					<X class="size-3" />
 				</button>
 			</div>
 		{/each}
 	</div>
-
-	<Button
-		Text={Plus}
-		onclick={selectFile}
-		class="ml-2 shrink-0"
-		expand={false}
-	/>
 
 	<FillSpace />
 
