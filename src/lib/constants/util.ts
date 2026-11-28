@@ -12,7 +12,7 @@ export const NAME_MATCH = new RegExp(
 	"[^/\\\\]+?(?=\\.[^.]+$|\\(|\\[|\\s-\\s|$)",
 );
 
-export async function selectFile(novel = false) {
+export async function selectFile(novel = false, onStart?: () => void) {
 	const paths: string[] | null = await open({
 		multiple: true,
 		directory: false,
@@ -26,6 +26,8 @@ export async function selectFile(novel = false) {
 	});
 
 	if (!paths?.length) return;
+
+	onStart?.();
 
 	for (let path of paths) {
 		// goes through each selection so uploading is easier.

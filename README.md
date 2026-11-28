@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="https://img.shields.io/github/stars/Urayomi/Urayomi?style=for-the-badge&label=Stars" />
   <img src="https://img.shields.io/github/v/release/Urayomi/Urayomi?style=for-the-badge&label=Release" />
@@ -44,7 +43,7 @@
 
 ### Tabs & Navigation
 
-- [ ] Chrome/VSC-style tabbed topbar (replace the current topbar)
+- [x] Chrome/VSC-style tabbed topbar (replace the current topbar)
 - [ ] Restore open tabs, scroll position, and last page on launch
 - [ ] Keyboard shortcuts and gamepad navigation
 - [ ] Command palette / quick switcher (`Ctrl/Cmd+K`)
@@ -66,7 +65,6 @@
 
 ### Library
 
-- [ ] Implement the Library page (currently empty)
 - [ ] Implement the History page with resume position
 - [ ] Read/unread state, chapter counters, continue-reading shelf
 - [ ] Categories/tags/collections with smart filters and sorting

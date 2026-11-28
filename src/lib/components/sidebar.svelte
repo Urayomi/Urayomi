@@ -17,9 +17,11 @@
 	import { sidebarState } from "./states/sidebar.svelte";
 	import Button from "./common/button.svelte";
 	import Popup from "./common/popup.svelte";
+	import LoadingScreen from "./common/loading_screen.svelte";
 	import { selectFile } from "$lib/constants/util";
 
 	let uploadOpen = $state(false);
+	let uploading = $state(false);
 
 	const isActive = (path: string) =>
 		page.url.pathname === path ? "bg-primary-text/10" : "";
@@ -127,7 +129,13 @@
 			{ label: "Select files", variant: "primary" },
 		]}
 		onResult={(result) => {
-			if (result.action === "Select files") selectFile(result.checked.novel);
+			if (result.action !== "Select files") return;
+
+			selectFile(result.checked.novel, () => (uploading = true)).finally(
+				() => (uploading = false),
+			);
 		}}
 	/>
+
+	<LoadingScreen show={uploading} label="Importing manga…" />
 </div>
