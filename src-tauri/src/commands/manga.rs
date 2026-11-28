@@ -175,13 +175,12 @@ pub fn save_progress(path: &str, page: usize) -> Result<(), String> {
 
     data.metadata.current_page = page;
     data.metadata.last_opened = SystemTime::now();
+    println!("{}", data.metadata.current_page);
 
     let json = serde_json::to_string_pretty(&data).map_err(|e| e.to_string())?;
 
     std::fs::write(&meta_path, json).map_err(|e| e.to_string())?;
 
-    // no need to return the data. frontend doesnt use any data that is returned here
-    // NOTE: return the data in the future if frontend wants to know the save timestamp etc etc
     Ok(())
 }
 
