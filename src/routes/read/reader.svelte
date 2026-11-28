@@ -51,27 +51,37 @@
 		);
 	});
 
-	let leftSrc = $state("");
+	let pageSrc = $state("");
 
 	async function update_pages(first: string | undefined) {
-		leftSrc = "";
+		pageSrc = "";
 
 		if (is_novel) {
-			leftSrc = first ? await load_novel_page(first) : "";
+			pageSrc = first ? await load_novel_page(first) : "";
 		}
 	}
 
 	$effect(() => {
 		const first = data.pages[current_page];
 
-		leftSrc = "";
+		pageSrc = "";
+
+		invoke("save_progress", {
+			// path: &str, page: usize
+			path: data.location,
+			page: current_page,
+		})
+			.then((x) => {
+				console.log(`page saved: ${current_page}`);
+			})
+			.catch(console.error);
 
 		if (is_novel) {
 			queueMicrotask(() => {
 				void update_pages(first);
 			});
 		} else {
-			leftSrc = first ? convertFileSrc(first) : "";
+			pageSrc = first ? convertFileSrc(first) : "";
 		}
 	});
 </script>
@@ -86,7 +96,7 @@
 	<div class="flex min-h-0 min-w-0 flex-1 gap-3">
 		{#if is_novel}
 			<div class={novel_class}>
-				{@html leftSrc}
+				{@html pageSrc}
 			</div>
 		{:else}
 			<div
@@ -94,7 +104,7 @@
 			>
 				<img
 					alt="Page {current_page + 1}"
-					src={leftSrc}
+					src={pageSrc}
 					class="max-h-full max-w-full rounded object-contain pointer-events-none"
 				/>
 			</div>
