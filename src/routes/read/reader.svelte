@@ -66,15 +66,15 @@
 
 		pageSrc = "";
 
-		invoke("save_progress", {
-			// path: &str, page: usize
-			path: data.location,
-			page: current_page,
-		})
-			.then((x) => {
-				console.log(`page saved: ${current_page}`);
-			})
-			.catch(console.error);
+		// invoke("save_progress", {
+		// 	// path: &str, page: usize
+		// 	path: data.location,
+		// 	page: current_page,
+		// })
+		// 	.then((x) => {
+		// 		console.log(`page saved: ${current_page}`);
+		// 	})
+		// 	.catch(console.error);
 
 		if (is_novel) {
 			queueMicrotask(() => {
