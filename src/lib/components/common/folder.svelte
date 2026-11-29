@@ -20,18 +20,10 @@
 	aria-label={`Open ${title} (${manga.length} items)`}
 	class="group relative block w-full min-w-0 text-left"
 >
-	<div
-		class="relative aspect-2/3 w-full transition-transform duration-200 group-hover:-translate-y-1"
-	>
-		<span
-			aria-hidden="true"
-			class="absolute -top-3 left-3 z-0 h-3 w-16 rounded-t-md border border-b-0 border-primary-text/10 bg-surface transition-colors group-hover:border-accent/40 group-hover:bg-accent/10"
-		></span>
-
+	<div class="relative aspect-2/3 w-full transition-transform duration-200">
 		{#each covers as cover, index (cover)}
 			<div
 				class="absolute inset-0 overflow-hidden rounded-lg border border-primary-text/10 bg-surface shadow-sm"
-				style="z-index: {20 - index}; transform: translateY(-{index * 6}px) scale({1 - index * 0.035});"
 			>
 				<img
 					src={convertFileSrc(cover)}

@@ -73,7 +73,9 @@
 	}}
 />
 
-<main class="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
+<main
+	class="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto"
+>
 	{#if opened_group}
 		<header class="mb-4 flex items-center gap-2 pr-5">
 			<button
@@ -87,13 +89,11 @@
 
 			<span class="text-primary-text/20">/</span>
 
-			<h1 class="min-w-0 truncate text-sm font-semibold">
+			<h1 class="min-w-0 truncate text-sm font-semibold text-primary-text/60">
 				{opened_group.title}
 			</h1>
 
-			<span
-				class="ml-auto shrink-0 text-xs tabular-nums text-primary-text/50"
-			>
+			<span class="ml-auto shrink-0 text-xs tabular-nums text-primary-text/50">
 				{opened_group.manga.length} items
 			</span>
 		</header>
@@ -109,9 +109,7 @@
 		<div
 			class="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4 pt-4 pr-5"
 		>
-			{#each entries as entry (entry.kind === "folder"
-				? entry.group.key
-				: entry.manga.location)}
+			{#each entries as entry (entry.kind === "folder" ? entry.group.key : entry.manga.location)}
 				{#if entry.kind === "folder"}
 					<Folder
 						title={entry.group.title}
