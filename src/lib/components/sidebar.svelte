@@ -18,7 +18,7 @@
 	import Button from "./common/button.svelte";
 	import Popup from "./common/popup.svelte";
 	import LoadingScreen from "./common/loading_screen.svelte";
-	import { selectFile } from "$lib/constants/util";
+	import { selectFile } from "$lib/utils";
 
 	let uploadOpen = $state(false);
 	let uploading = $state(false);

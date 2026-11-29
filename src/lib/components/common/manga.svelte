@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
-	import { favorite_manga } from "$lib/constants/util";
+	import { favorite_manga } from "$lib/utils";
 	import type { Book } from "$lib/types/LibraryManga";
 	import { open_tab } from "$lib/components/states/tabs.svelte";
 	import { Star } from "@lucide/svelte";

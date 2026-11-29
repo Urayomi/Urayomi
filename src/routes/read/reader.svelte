@@ -2,12 +2,8 @@
 	import { untrack } from "svelte";
 	import { invoke, convertFileSrc } from "@tauri-apps/api/core";
 	import type { Book } from "$lib/types/LibraryManga";
-	import {
-		load_novel_page,
-		novel_class,
-		save_progress,
-		set_rpc,
-	} from "$lib/constants/util";
+	import { novel_class } from "$lib/constants";
+	import { load_novel_page, save_progress, set_rpc } from "$lib/utils";
 
 	let { book }: { book: string } = $props();
 
