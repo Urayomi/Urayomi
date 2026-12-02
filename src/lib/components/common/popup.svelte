@@ -1,27 +1,20 @@
 <script module lang="ts">
 	export interface PopupOption {
-		/** Text shown next to the checkbox. */
 		label: string;
-		/** Optional secondary text. */
 		description?: string;
-		/** Stable key used in the result. Falls back to the label. */
 		value?: string;
-		/** Initial checked state. */
 		checked?: boolean;
 	}
 
 	export interface PopupButton {
 		label: string;
 		variant?: "primary" | "ghost" | "danger";
-		/** Set to false to keep the popup open after the click. */
 		close?: boolean;
 		onClick?: (result: PopupResult) => void;
 	}
 
 	export interface PopupResult {
-		/** Clicked button label, or "cancel" for the X / backdrop / Escape. */
 		action: string;
-		/** Current checkbox values keyed by option value (or label). */
 		checked: Record<string, boolean>;
 	}
 </script>
@@ -38,7 +31,6 @@
 		description?: string;
 		options?: PopupOption[];
 		buttons?: PopupButton[];
-		/** Runs after any button click, cancel, backdrop click or Escape. */
 		onResult?: (result: PopupResult) => void;
 	}
 
