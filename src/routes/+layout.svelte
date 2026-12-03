@@ -5,9 +5,7 @@
 	import "./layout.css";
 	const { children } = $props();
 
-	import { init_rpc, set_rpc } from "$lib/constants/util";
-
-	document.addEventListener("contextmenu", (event) => event.preventDefault());
+	import { init_rpc, set_rpc } from "$lib/utils";
 
 	await init_rpc();
 	set_rpc("Reading Manga...", "Home page");

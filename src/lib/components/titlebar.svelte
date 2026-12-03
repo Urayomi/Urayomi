@@ -6,7 +6,7 @@
 	import { EyeIcon, EyeOff, Plus, X } from "@lucide/svelte";
 	import FillSpace from "./common/fill_space.svelte";
 	import Button from "./common/button.svelte";
-	import { selectFile } from "$lib/constants/util";
+	import { selectFile } from "$lib/utils";
 	import { sidebarState } from "./states/sidebar.svelte";
 	import { close_tab, tabsState } from "./states/tabs.svelte";
 
