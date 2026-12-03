@@ -16,8 +16,8 @@
 		<div class="mt-4 relative space-y-2">
 			<SelectDropDown
 				label="Theme"
-				value={"test"}
-				options={["test", "asd", "qwow"]}
+				value={"default"}
+				options={["default", "dark", "scarlet", "nord", "forest", "midnight"]}
 				onChange={() => {}}
 			/>
 

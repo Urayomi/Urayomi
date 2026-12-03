@@ -107,7 +107,6 @@
 			onclick={() => finish("cancel")}
 			transition:fade={{ duration: 150 }}
 		></button>
-
 		<div
 			bind:this={dialog}
 			role="dialog"
